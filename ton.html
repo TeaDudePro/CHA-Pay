@@ -1,0 +1,51 @@
+<div style="text-align: center; padding: 40px 0; background: #f8f9fa; border-radius: 15px;">
+  <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); display: inline-block;">
+      <h3 style="color: #333; margin-bottom: 20px;">💰 Оплата 1 TON</h3>
+      
+      <div style="background: #e8f5ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+          <div style="font-size: 24px; font-weight: bold; color: #0088CC;">1 TON</div>
+          <div style="color: #666; font-size: 14px;">Сумма к оплате</div>
+      </div>
+      
+      <a href="#" onclick="openTonPayment()" 
+         style="display: inline-block; 
+                padding: 16px 40px; 
+                background: linear-gradient(45deg, #b8008a, #000000);
+                color: white; 
+                text-decoration: none; 
+                border-radius: 50px; 
+                font-family: Arial; 
+                font-size: 18px; 
+                font-weight: bold;
+                transition: all 0.3s;
+                margin: 10px 0;"
+         onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(0,184,148,0.4)';"
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+          ИНВАЙТ UDMPAY
+      </a>
+      
+      <p style="color: #888; font-size: 13px; margin-top: 15px;">
+          Безопасное подтверждение через приложение
+      </p>
+  </div>
+
+  <script>
+  function openTonPayment() {
+      // ЗАМЕНИТЕ НА ВАШ РЕАЛЬНЫЙ АДРЕС КОШЕЛЬКА
+      const recipientAddress = 'UQA2-xO8Ij1iAK-Htjv24OTBABDCrsiwIKlmJ2gv-kc5r5-c';
+      const amount = 1; // 1 TON
+      const comment = 'Payment for service';
+      
+      // Ссылка для открытия Tonkeeper с готовой транзакцией
+      const tonkeeperDeepLink = `ton://transfer/${recipientAddress}?amount=${amount * 1000000000}&text=${encodeURIComponent(comment)}`;
+      
+      // Открываем приложение
+      window.location.href = tonkeeperDeepLink;
+      
+      // Резервный вариант через 500ms
+      setTimeout(function() {
+          window.open(`https://app.tonkeeper.com/transfer/${recipientAddress}?amount=${amount}`, '_blank');
+      }, 500);
+  }
+  </script>
+</div>

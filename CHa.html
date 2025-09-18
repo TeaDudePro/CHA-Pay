@@ -1,0 +1,102 @@
+<div style="text-align: center; padding: 40px 0; background: #f8f9fa; border-radius: 15px;">
+  <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); display: inline-block;">
+      <h3 style="color: #333; margin-bottom: 20px;">💰 Оплата</h3>
+      
+      <!-- Блок для TON -->
+      <div style="background: #e8f5ff; padding: 15px; border-radius: 8px; margin: 20px 0;">
+          <div style="font-size: 20px; font-weight: bold; color: #0088CC;">1 TON</div>
+          <div style="color: #666; font-size: 14px;">Сумма к оплате</div>
+      </div>
+      
+      <a href="#" onclick="openTonPayment()" 
+         style="display: inline-block; 
+                padding: 14px 35px; 
+                background: linear-gradient(45deg, #00b894, #00a382);
+                color: white; 
+                text-decoration: none; 
+                border-radius: 50px; 
+                font-family: Arial; 
+                font-size: 16px; 
+                font-weight: bold;
+                transition: all 0.3s;
+                margin: 10px 5px;"
+         onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(0,184,148,0.4)';"
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+          🔐 Оплатить TON
+      </a>
+
+      <div style="margin: 25px 0; border-top: 1px dashed #ddd; padding-top: 25px;">
+          <div style="font-size: 16px; color: #888; margin-bottom: 10px;">Или оплатите токенами</div>
+      </div>
+
+      <!-- Блок для CHA Coin -->
+      <div style="background: #fff4e6; padding: 15px; border-radius: 8px; margin: 20px 0;">
+          <div style="font-size: 20px; font-weight: bold; color: #ff6b6b;">100 CHA</div>
+          <div style="color: #666; font-size: 14px;">Сумма в CHA Coin</div>
+          <div style="color: #999; font-size: 12px; margin-top: 5px;">≈ 1 TON</div>
+      </div>
+      
+      <a href="#" onclick="openChaCoinPayment()" 
+         style="display: inline-block; 
+                padding: 14px 35px; 
+                background: linear-gradient(45deg, #ff6b6b, #ff5252);
+                color: white; 
+                text-decoration: none; 
+                border-radius: 50px; 
+                font-family: Arial; 
+                font-size: 16px; 
+                font-weight: bold;
+                transition: all 0.3s;
+                margin: 10px 5px;"
+         onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(255,107,107,0.4)';"
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+          🪙 Оплатить CHA
+      </a>
+      
+      <p style="color: #888; font-size: 13px; margin-top: 20px;">
+          Безопасное подтверждение через приложение Tonkeeper
+      </p>
+  </div>
+
+  <script>
+  function openTonPayment() {
+      // ЗАМЕНИТЕ НА ВАШ РЕАЛЬНЫЙ АДРЕС КОШЕЛЬКА
+      const recipientAddress = 'UQA2-xO8Ij1iAK-Htjv24OTBABDCrsiwIKlmJ2gv-kc5r5-c';
+      const amount = 1; // 1 TON
+      const comment = 'Payment for service - TON';
+      
+      // Ссылка для открытия Tonkeeper с готовой транзакцией
+      const tonkeeperDeepLink = `ton://transfer/${recipientAddress}?amount=${amount * 1000000000}&text=${encodeURIComponent(comment)}`;
+      
+      // Открываем приложение
+      window.location.href = tonkeeperDeepLink;
+      
+      // Резервный вариант через 500ms
+      setTimeout(function() {
+          window.open(`https://app.tonkeeper.com/transfer/${recipientAddress}?amount=${amount}`, '_blank');
+      }, 500);
+  }
+
+  function openChaCoinPayment() {
+      // ЗАМЕНИТЕ НА ВАШ РЕАЛЬНЫЙ АДРЕС КОШЕЛЬКА
+      const recipientAddress = 'UQA2-xO8Ij1iAK-Htjv24OTBABDCrsiwIKlmJ2gv-kc5r5-c';
+      
+      // Адрес контракта CHA Coin (ЗАМЕНИТЕ НА РЕАЛЬНЫЙ АДРЕС ТОКЕНА)
+      const chaCoinContract = 'EQBH3-_7MZsJzRyCsxcNMeywLcgCT9OM3Hdy414YgD5rQpof';
+      
+      const amount = 10000; // Количество CHA токенов
+      const comment = 'Payment for service - CHA Coin';
+      
+      // Ссылка для оплаты Jetton (токена) в Tonkeeper
+      const chaCoinDeepLink = `ton://transfer/${recipientAddress}?jetton=${chaCoinContract}&amount=${amount}&text=${encodeURIComponent(comment)}`;
+      
+      // Открываем приложение
+      window.location.href = chaCoinDeepLink;
+      
+      // Резервный вариант через 500ms
+      setTimeout(function() {
+          window.open(`https://app.tonkeeper.com/transfer/${recipientAddress}`, '_blank');
+      }, 500);
+  }
+  </script>
+</div>
